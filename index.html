@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Responsive Portfolio - Styled</title>
+
+    <!-- Google Fonts (bonus) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Patrick+Hand&display=swap"
+      rel="stylesheet" />
+
+    <style>
+      /* =========================
+       CSS VARIABLES (light + dark)
+       ========================= */
+      :root {
+        --bg: #ffffff;
+        --panel: #f3f4f6;
+        --muted: #6b7280;
+        --text: #111827;
+        --accent: #0b66ff;
+        --border: #d1d5db;
+        --card-shadow: rgba(16, 24, 40, 0.03);
+        --radius: 10px;
+        --mono:
+          "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+        --hand: "Patrick Hand", "Lucida Handwriting", cursive;
+      }
+
+      [data-theme="dark"] {
+        --bg: #0b1220;
+        --panel: #0f1724;
+        --muted: #9aa6bf;
+        --text: #e6eef8;
+        --accent: #4da3ff;
+        --border: #172033;
+        --card-shadow: rgba(2, 6, 23, 0.6);
+      }
+
+      /* =========================
+       Basic reset + typography
+       ========================= */
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: var(--mono);
+        background: var(--bg);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        line-height: 1.45;
+        padding: 24px;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+
+      /* =========================
+       Page container (max width)
+       ========================= */
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        border: 2px solid var(--border);
+        padding: 20px;
+        background: transparent;
+      }
+
+      /* =========================
+       Header / Top bar
+       ========================= */
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid var(--border);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .logo {
+        width: 46px;
+        height: 46px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, var(--panel), #e6eef8);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: var(--muted);
+        border: 1px solid var(--border);
+      }
+
+      .site-title {
+        font-family: var(--hand);
+        font-size: 20px;
+        letter-spacing: 0.5px;
+      }
+
+      nav.top-nav {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        font-size: 15px;
+        color: var(--muted);
+      }
+
+      .nav-links {
+        display: none;
+      } /* mobile default, show on wide screens */
+
+      /* small actions (toggle theme) */
+      .actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .theme-toggle {
+        background: transparent;
+        border: 1px solid var(--border);
+        padding: 8px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      /* =========================
+       Hero area
+       ========================= */
+      .hero {
+        text-align: center;
+        padding: 28px 0;
+      }
+
+      .hero h1 {
+        margin: 8px 0;
+        font-family: var(--hand);
+        font-size: 36px;
+        letter-spacing: 0.5px;
+      }
+
+      .hero p.subtitle {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      /* =========================
+       Main layout (mobile stacked)
+       ========================= */
+      main {
+        margin-top: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      /* Projects list (left column on desktop) */
+      .projects-list {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        padding: 8px;
+        border-radius: 6px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .projects-list h3 {
+        margin: 0;
+        padding: 8px 12px;
+        font-family: var(--hand);
+        font-size: 18px;
+        border-bottom: 1px solid var(--border);
+      }
+      .project-item {
+        padding: 12px;
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.01), transparent);
+        font-weight: 500;
+      }
+
+      /* info card used for Work / Education */
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        padding: 14px;
+        border-radius: 8px;
+        box-shadow: 0 6px 20px var(--card-shadow);
+      }
+
+      .card h4 {
+        margin: 0 0 8px 0;
+        font-family: var(--hand);
+        font-size: 16px;
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      /* testimonials */
+      .testimonials {
+        display: flex;
+        gap: 12px;
+        flex-direction: column;
+      }
+      .testimonial {
+        padding: 14px;
+        border-radius: 18px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--text);
+        box-shadow: 0 6px 20px var(--card-shadow);
+      }
+      .testimonial p {
+        margin: 0 0 8px 0;
+      }
+      .testimonial .author {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* footer */
+      footer {
+        text-align: center;
+        padding: 18px 8px;
+        color: var(--muted);
+      }
+
+      /* =========================
+       Desktop layout (>= 880px)
+       ========================= */
+      @media (min-width: 880px) {
+        .container {
+          padding: 28px 36px;
+        }
+        .nav-links {
+          display: flex;
+          gap: 18px;
+          color: var(--muted);
+          font-size: 15px;
+        }
+        .hero {
+          padding: 32px 0 18px;
+        }
+        main {
+          display: grid;
+          grid-template-columns: 220px 1fr 300px;
+          gap: 18px;
+          align-items: start;
+        }
+
+        /* make projects list left column full-height-like */
+        .projects-list {
+          position: sticky;
+          top: 28px;
+          height: fit-content;
+        }
+
+        /* center column top area (work cards) uses grid */
+        .middle-grid {
+          display: grid;
+          grid-template-rows: auto auto;
+          gap: 12px;
+        }
+
+        .work-row {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+
+        /* testimonials - show in a horizontal row */
+        .testimonials {
+          flex-direction: row;
+        }
+        .testimonial {
+          flex: 1;
+          border-radius: 20px;
+          padding: 18px;
+        }
+      }
+
+      /* =========================
+       Narrow mobile tweaks
+       ========================= */
+      @media (max-width: 420px) {
+        body {
+          padding: 12px;
+        }
+        .hero h1 {
+          font-size: 28px;
+        }
+        .logo {
+          width: 40px;
+          height: 40px;
+        }
+      }
+
+      /* =========================
+       Form styling (contact area)
+       ========================= */
+      form.contact {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      .form-row {
+        display: flex;
+        gap: 8px;
+      }
+      .form-row .field {
+        flex: 1;
+      }
+      .field input,
+      .field textarea,
+      .field select {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text);
+        font-size: 14px;
+        resize: vertical;
+      }
+      .btn {
+        display: inline-block;
+        padding: 10px 14px;
+        background: var(--accent);
+        color: white;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container" id="page">
+      <header>
+        <div class="brand">
+          <div class="logo">YN</div>
+          <div>
+            <div class="site-title">your name</div>
+          </div>
+        </div>
+
+        <nav class="top-nav" aria-label="Main navigation">
+          <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Projects</a>
+            <a href="#">Articles</a>
+            <a href="#">Contact</a>
+          </div>
+
+          <div class="actions">
+            <button id="themeToggle" class="theme-toggle" aria-pressed="false">
+              Toggle theme
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      <section class="hero" role="banner">
+        <h1>Frontend Developer</h1>
+        <p class="subtitle">html only with proper layout, no styling</p>
+      </section>
+
+      <main>
+        <!-- LEFT: Projects list -->
+        <aside class="projects-list" aria-labelledby="projects-title">
+          <h3 id="projects-title">Projects</h3>
+          <div class="project-item">HTML Only Portfolio</div>
+          <div class="project-item">Calculator</div>
+          <div class="project-item">Quiz App</div>
+          <div class="project-item">Countdown Timer</div>
+          <div class="project-item">Product Upcoming Page</div>
+        </aside>
+
+        <!-- MIDDLE: Work / open source / testimonials -->
+        <section class="middle-grid" aria-label="Main content">
+          <div class="work-row">
+            <div class="card">
+              <h4>Work Experience</h4>
+              <p><strong>roadmap.sh</strong></p>
+              <p class="muted">Solved all the frontend projects</p>
+              <p><a href="#">Visit my Profile</a></p>
+            </div>
+
+            <div class="card">
+              <h4>OpenSource Work</h4>
+              <p>
+                Contributed to 50 opensource projects. Made my own projects with
+                200 GitHub Stars.
+              </p>
+              <p><a href="#">Visit my GitHub Profile</a></p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4>Reviews from my Teachers</h4>
+            <div class="testimonials" aria-live="polite">
+              <article class="testimonial">
+                <p>
+                  John doe was a brilliant student; always stood out with his
+                  assignments.
+                </p>
+                <div class="author">Jane Doe — Assistant Professor</div>
+              </article>
+
+              <article class="testimonial">
+                <p>
+                  John consistently delivered projects on time and with
+                  attention to detail.
+                </p>
+                <div class="author">Jane Doe — Assistant Professor</div>
+              </article>
+
+              <article class="testimonial">
+                <p>Excellent communication and teamwork; highly recommended.</p>
+                <div class="author">Jane Doe — Assistant Professor</div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT: Education / contact -->
+        <aside class="card">
+          <h4>Education</h4>
+          <p>
+            Graduated with 3.76 out of 4 CGPA. Won Acme Hackathon. Organized 30
+            sessions.
+          </p>
+          <p class="muted">Courses I took:</p>
+          <ul class="muted" style="padding-left: 16px; margin: 6px 0 0 0">
+            <li>Object Oriented Programming</li>
+            <li>Data Structures and Algorithms</li>
+            <li>Web Engineering</li>
+            <li>Artificial Intelligence</li>
+            <li>Human Computer Interaction</li>
+          </ul>
+
+          <hr
+            style="
+              margin: 14px 0;
+              border: none;
+              border-top: 1px dashed var(--border);
+            " />
+
+          <h4>Contact</h4>
+          <form
+            class="contact"
+            action="#"
+            onsubmit="
+              alert('Form submitted (demo)');
+              return false;
+            ">
+            <div class="form-row">
+              <div class="field">
+                <input type="text" placeholder="Your name" required />
+              </div>
+              <div class="field">
+                <input type="email" placeholder="Your email" required />
+              </div>
+            </div>
+            <div class="field"><input type="text" placeholder="Subject" /></div>
+            <div class="field">
+              <textarea rows="4" placeholder="Message"></textarea>
+            </div>
+            <div style="text-align: right">
+              <button class="btn" type="submit">Send</button>
+            </div>
+          </form>
+        </aside>
+      </main>
+
+      <footer>
+        <div>© all rights reserved 2025</div>
+      </footer>
+    </div>
+
+    <script>
+      // Simple theme toggle for dark mode (bonus)
+      const btn = document.getElementById("themeToggle");
+      const page = document.documentElement;
+      function currentTheme() {
+        return page.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      }
+      btn.addEventListener("click", () => {
+        const next = currentTheme() === "dark" ? "light" : "dark";
+        page.setAttribute("data-theme", next === "dark" ? "dark" : "light");
+        btn.setAttribute("aria-pressed", next === "dark");
+      });
+
+      // Initialize to light (or you can read prefers-color-scheme)
+      (function initTheme() {
+        if (
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches
+        ) {
+          page.setAttribute("data-theme", "dark");
+          btn.setAttribute("aria-pressed", "true");
+        } else {
+          page.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+  </body>
+</html>
